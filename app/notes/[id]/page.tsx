@@ -23,9 +23,14 @@ export default async function NoteDetailPage({
         <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-500 dark:bg-gray-800">
           {note.category}
         </span>
-        <Link href={`/notes/${note.id}/edit`} className="text-sm text-gray-500 hover:text-gray-800">
-          편집
-        </Link>
+        <div className="flex gap-3">
+          <a href={`/notes/${note.id}/export`} className="text-sm text-gray-500 hover:text-gray-800">
+            .md로 내보내기
+          </a>
+          <Link href={`/notes/${note.id}/edit`} className="text-sm text-gray-500 hover:text-gray-800">
+            편집
+          </Link>
+        </div>
       </div>
       <h1 className="text-2xl font-bold">{note.title}</h1>
       {note.url && (

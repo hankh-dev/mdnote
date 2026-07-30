@@ -96,6 +96,13 @@ export async function deleteNote(userId: string, id: string): Promise<boolean> {
   return !!row
 }
 
+// import의 소유권 분기(PLAN.md § Import 표)에 필요한 유일한 예외: 일부러 userId로 스코프하지 않는다.
+// "이 id가 남의 것으로 이미 존재하는가"를 판별하는 데만 쓴다 — 절대 데이터를 반환하지 않는다.
+export async function noteIdExistsForAnyUser(id: string): Promise<boolean> {
+  const rows = await db.select({ id: notes.id }).from(notes).where(eq(notes.id, id)).limit(1)
+  return rows.length > 0
+}
+
 export async function listCategories(userId: string): Promise<string[]> {
   const rows = await db
     .selectDistinct({ category: notes.category })

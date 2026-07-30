@@ -41,6 +41,9 @@ export function CategoryNav({
         <Link href="/search" className="rounded px-3 py-1.5 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
           검색
         </Link>
+        <Link href="/settings" className="rounded px-3 py-1.5 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+          설정
+        </Link>
         <form
           action={async () => {
             'use server'
