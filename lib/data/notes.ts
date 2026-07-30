@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, desc, eq, ilike, or } from 'drizzle-orm'
+import { and, arrayContains, desc, eq, ilike, or } from 'drizzle-orm'
 import { nanoid } from 'nanoid'
 import { db } from '@/db'
 import { notes, type Note } from '@/db/schema/notes'
@@ -101,6 +101,14 @@ export async function deleteNote(userId: string, id: string): Promise<boolean> {
 export async function noteIdExistsForAnyUser(id: string): Promise<boolean> {
   const rows = await db.select({ id: notes.id }).from(notes).where(eq(notes.id, id)).limit(1)
   return rows.length > 0
+}
+
+export async function listNotesByTag(userId: string, tag: string): Promise<Note[]> {
+  return db
+    .select()
+    .from(notes)
+    .where(and(eq(notes.userId, userId), arrayContains(notes.tags, [tag])))
+    .orderBy(desc(notes.updatedAt))
 }
 
 export async function listCategories(userId: string): Promise<string[]> {

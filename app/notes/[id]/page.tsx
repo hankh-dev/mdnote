@@ -53,9 +53,13 @@ export default async function NoteDetailPage({
       {note.tags.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {note.tags.map((t) => (
-            <span key={t} className="rounded bg-gray-50 px-1.5 py-0.5 text-xs text-gray-400 dark:bg-gray-900">
+            <Link
+              key={t}
+              href={`/notes/t/${encodeURIComponent(t)}`}
+              className="rounded bg-gray-50 px-1.5 py-0.5 text-xs text-gray-400 hover:text-gray-600 dark:bg-gray-900"
+            >
               #{t}
-            </span>
+            </Link>
           ))}
         </div>
       )}

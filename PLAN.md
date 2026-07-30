@@ -242,4 +242,7 @@ AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET
   - 브라우저 왕복 테스트(실제 다운로드 파일로 진행): 단일 노트 export → 같은 파일 재import 시 "갱신"으로 인식되고 복사본 안 생김(개수 불변) 확인. 같은 파일 3번째 import 시 서버 `updated_at`이 이미 갱신되어 있어 "충돌"로 정확히 감지됨(의도된 동작) → "덮어쓰기" 선택 시 정상 처리, 여전히 복사본 없음.
   - **소유권 가드 검증**: B의 메모 id를 적은 가짜 md를 A가 import → "갱신"이 아니라 "신규"로 분류됨. 적용 후 B의 원본은 완전히 그대로, A에게는 **새로 발급된 id**로 별도 메모 생성됨 (요청한 id를 덮어쓰지 않음).
   - zip export의 폴더 구조(카테고리별)와 한글 파일명은 `ditto`(Finder가 실제 사용하는 도구)와 우리 앱의 JSZip 재파싱 둘 다에서 정상 확인. macOS 커맨드라인 `unzip`(구식 Info-ZIP)만 EFS UTF-8 플래그를 못 읽어 깨지는데, 이는 우리 코드가 아니라 그 레거시 도구의 알려진 한계.
-- **다음: Phase 5** (마무리). `/search`(ILIKE + user 스코프, tsvector는 아직 쓰지 않음), 본문 내 단독 URL → 링크 카드, 태그 필터, 배포(Vercel + Neon). 배포 시 OAuth 리다이렉트 URI를 프로덕션 도메인으로 추가 등록할 것.
+- **Phase 5 완료**: `/search`(ILIKE + user 스코프, 사이드바 포함), `/notes/t/[tag]`(`lib/data/notes.ts`에 `arrayContains` 사용한 `listNotesByTag` 추가) + 태그를 클릭 가능한 링크로 변경(note-card는 카드 전체가 이미 Link라 태그만 별도 Link로 분리해 앵커 중첩 방지). `components/markdown.tsx`에 커스텀 `p` 렌더러 — remark-gfm autolink로 만들어진 "문단 전체가 URL 하나뿐"인 경우만 링크 카드로, 문장에 섞인 URL이나 `[text](url)`은 그대로 밑줄 링크 유지. 브라우저에서 셋 다(단독 URL만 카드화, 태그 클릭 시 필터, 검색) 확인.
+  - 프로덕션 빌드(`next build`, 실제 env로) 통과, 전체 라우트 정상 생성 확인.
+  - GitHub 저장소 `hankh-dev/mdnote`(공개) 생성 및 push 완료. `.env.local`이 git 이력에 한 번도 포함된 적 없음을 커밋 로그로 재확인 후 공개로 전환.
+- **다음: 실제 Vercel 배포** — 사용자 계정 필요. Vercel 대시보드에서 `hankh-dev/mdnote` import → 환경변수(`DATABASE_URL`, `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`) 등록 → 배포 후 나온 도메인을 Google Cloud Console의 승인된 리디렉션 URI에 `https://{도메인}/api/auth/callback/google` 형태로 추가 등록. 이 두 단계(Vercel 프로젝트 생성, Google 콘솔 리디렉션 URI 추가)는 사용자가 직접 해야 한다.
