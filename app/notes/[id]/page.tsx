@@ -29,8 +29,20 @@ export default async function NoteDetailPage({
       </div>
       <h1 className="text-2xl font-bold">{note.title}</h1>
       {note.url && (
-        <a href={note.url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-500 underline">
-          {note.url}
+        <a
+          href={note.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 rounded-md border border-gray-200 p-3 hover:border-gray-400 dark:border-gray-800"
+        >
+          {note.ogImage && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={note.ogImage} alt="" className="h-14 w-14 shrink-0 rounded object-cover" />
+          )}
+          <div className="min-w-0">
+            <p className="truncate text-sm text-blue-500 underline">{note.url}</p>
+            {note.ogDesc && <p className="mt-0.5 line-clamp-2 text-xs text-gray-400">{note.ogDesc}</p>}
+          </div>
         </a>
       )}
       {note.tags.length > 0 && (

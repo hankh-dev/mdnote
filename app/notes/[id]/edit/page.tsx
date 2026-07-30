@@ -38,6 +38,8 @@ export default async function EditNotePage({
           category: note.category,
           url: note.url,
           tags: note.tags,
+          ogImage: note.ogImage,
+          ogDesc: note.ogDesc,
         }}
       />
     </div>

@@ -27,6 +27,8 @@ function readNoteInput(formData: FormData): NoteInput {
     body: formData.get('body')?.toString() ?? '',
     category: str(formData, 'category') ?? 'inbox',
     url: str(formData, 'url') ?? null,
+    ogImage: str(formData, 'ogImage') ?? null,
+    ogDesc: str(formData, 'ogDesc') ?? null,
     tags: parseTags(formData),
   }
 }
