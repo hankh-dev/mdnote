@@ -1,28 +1,23 @@
 import { requireUser } from '@/lib/session'
-import { signOut } from '@/lib/auth'
+import { listNotes } from '@/lib/data/notes'
+import { NoteCard } from '@/components/note-card'
 
-// Phase 1 확인용 스텁. 실제 목록/카테고리/작성 UI는 Phase 2에서 구현한다 (PLAN.md 참고).
 export default async function NotesPage() {
   const user = await requireUser()
+  const notes = await listNotes(user.id)
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8">
-      <p>
-        환영합니다, {user.name ?? user.email}
-      </p>
-      <form
-        action={async () => {
-          'use server'
-          await signOut({ redirectTo: '/' })
-        }}
-      >
-        <button
-          type="submit"
-          className="rounded-md border border-gray-300 px-4 py-2 hover:bg-gray-50"
-        >
-          로그아웃
-        </button>
-      </form>
-    </main>
+    <div className="flex flex-col gap-4">
+      <h1 className="text-xl font-semibold">전체 메모</h1>
+      {notes.length === 0 ? (
+        <p className="text-sm text-gray-400">아직 메모가 없습니다.</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {notes.map((note) => (
+            <NoteCard key={note.id} note={note} />
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

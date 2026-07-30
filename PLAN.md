@@ -236,4 +236,5 @@ AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET
 ## 진행 상황 (2026-07-30 기준)
 
 - **Phase 1 완료**: Neon 연결, Auth.js v5 + Google OAuth, 스키마/마이그레이션, 랜딩/로그인/`/notes` 스텁 + `proxy.ts` 보호. 실제 구글 로그인 → `user`/`account`/`session` row 생성, 로그아웃 후 `/notes` 접근 시 `/login` 리다이렉트까지 브라우저로 검증 완료.
-- **다음: Phase 2** (읽기 + 쓰기, `lib/data/notes.ts`).
+- **Phase 2 완료**: `lib/data/notes.ts`(§ 지켜야 할 규칙 하나 그대로 구현), `db/seed.ts`(userA=실제 구글 계정, userB=가상 유저로 격리 테스트용 시드), 목록(`/notes`, `/notes/c/[category]`)·상세(`/notes/[id]`)·작성(`/notes/new`)·편집(`/notes/[id]/edit`)·삭제, `components/markdown.tsx`(react-markdown + remark-gfm, `@tailwindcss/typography` 추가 설치함), `components/note-editor.tsx`(textarea + 실시간 미리보기). 브라우저로 작성→편집→삭제 전체 흐름과, A 세션에서 B의 메모 id 접근 시 404 + update/delete 시 DB 레벨 영향 행 0개까지 검증 완료.
+- **다음: Phase 3** (북마크). `lib/ssrf.ts`를 가장 먼저 만들고 테스트할 것 — PLAN.md 134~139행의 방어 항목(사설 대역 차단, 리다이렉트 매 홉 재검사) 전부 구현 후에 `fetchMetadata`를 붙인다.
